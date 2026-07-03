@@ -1,6 +1,12 @@
+from dotenv import load_dotenv
+import os
 from google import genai
 
-client = genai.Client(api_key="AIzaSyAMXoctOZhAYyS3kdNmneb1wtjAMf_Q0QM")
+load_dotenv()
+
+client = genai.Client(
+    api_key=os.getenv("GOOGLE_API_KEY")
+)
 
 question = input("Ask me something: ")
 
